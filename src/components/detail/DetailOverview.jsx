@@ -11,7 +11,7 @@ export default function DetailOverview({
         <section className="container detail-content-layout">
             {/* Kiri: Poster */}
             <div className="detail-poster-side">
-                <img src={`/${movie.poster}`} alt={movie.title} className="detail-poster-img" />
+                <img src={`${movie.poster}`} alt={movie.title} className="detail-poster-img" />
             </div>
 
             {/* Kanan: Info */}

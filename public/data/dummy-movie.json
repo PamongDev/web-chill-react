@@ -7,7 +7,7 @@
             "bg" : "assets/images/bg-movies/m0.jpg",
             "key": "zhsAd5ORk1Y",
             "year": 2023,
-            "rating": "TV-14",
+            "rating": "PG-13",
             "duration": "1h 53m",
             "rate": 8.9,
             "genres": [
@@ -1088,7 +1088,7 @@
             "bg" : "assets/images/bg-series/s4.jpg",
             "key": "EEGrcoGtReM",
             "rate": 9.7,
-            "rating": "TV-14",
+            "rating": "PG-13",
             "seasons": [
                 {
                     "season_number": 1,

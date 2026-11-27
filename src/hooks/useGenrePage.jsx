@@ -1,39 +1,66 @@
-import { useState, useMemo } from "react";
+
+import { useState, useMemo, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { useMovies } from "./useMovies";
 import { useAuth } from "./useAuth";
+import { normalizeApiContent } from "../utils/MovieHelper";
+import api from "../api/axiosInstance";
 
 export function useGenrePage(defaultType = "all") {
     const { genreName = "" } = useParams();
-    const { movies = [], series = [], isLoading } = useMovies();
     const { user, handleLogout } = useAuth();
 
+    const [genreMovies, setGenreMovies] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [visibleCount, setVisibleCount] = useState(12);
 
-    // Filter film berdasarkan genre & tipe (movie/series/all)
-    const { genreMovies, totalCount } = useMemo(() => {
-        const allMoviesSeries = [...movies, ...series];
-        if (!allMoviesSeries.length || !genreName) {
-            return { genreMovies: [], totalCount: 0 };
-        }
+    useEffect(() => {
+        const loadGenreContents = async () => {
+            setIsLoading(true);
 
-        const targetGenre = genreName.toLowerCase();
-        const filtered = allMoviesSeries.filter((m) => {
-            const matchGenre = m.genres?.some(
-                (g) => g.toLowerCase() === targetGenre
-            );
-            if (!matchGenre) return false;
+            try {
+                // 1. Ambil seluruh genre
+                const genreResponse = await api.get("/genres");
+                const genres = genreResponse.data.data || [];
 
-            if (defaultType === "movie") return !m.seasons;
-            if (defaultType === "series") return m.seasons && m.seasons.length > 0;
-            return true;
-        });
+                // 2. Cari genre berdasarkan nama URL
+                const selectedGenre = genres.find(
+                    (genre) =>
+                        genre.genre_name.toLowerCase() === genreName.toLowerCase()
+                );
 
-        return {
-            genreMovies: filtered,
-            totalCount: filtered.length,
+                if (!selectedGenre) {
+                    setGenreMovies([]);
+                    return;
+                }
+
+                // 3. Ambil konten berdasarkan genre dan tipe
+                const params = {};
+
+                if (defaultType !== "all") {
+                    params.contentType = defaultType;
+                }
+
+                const contentResponse = await api.get(
+                    `/genres/${selectedGenre.genre_id}/contents`,
+                    { params }
+                );
+
+                // 4. Normalisasi data
+                setGenreMovies(
+                    (contentResponse.data.data || []).map(normalizeApiContent)
+                );
+            } catch (error) {
+                console.error("Error fetching genre contents:", error);
+                setGenreMovies([]);
+            } finally {
+                setIsLoading(false);
+            }
         };
-    }, [movies, series, genreName, defaultType]);
+
+        if (genreName) {
+            loadGenreContents();
+        }
+    }, [genreName, defaultType]);
 
     const displayedMovies = useMemo(
         () => genreMovies.slice(0, visibleCount),
@@ -45,6 +72,7 @@ export function useGenrePage(defaultType = "all") {
         [genreMovies]
     );
 
+    const totalCount = genreMovies.length;
     const hasMore = visibleCount < totalCount;
 
     const handleLoadMore = () => {

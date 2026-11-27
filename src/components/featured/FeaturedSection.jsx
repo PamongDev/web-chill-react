@@ -28,5 +28,6 @@ export default function FeaturedSection({ movies, titleEyebrow = "Best Featured 
                 />
             </div>
         </section>
+        
     );
 }

@@ -42,7 +42,11 @@ export default function DetailMovie() {
                     onShare={handleShare} 
                     toastMessage={toastMessage} 
                 />
-                <DetailVideoPlayer videoKey={movie.key} title={movie.title} />
+                <DetailVideoPlayer
+                    videoKey={movie.video_url}
+                    title={movie.title}
+                    movieId={movie.id}
+                />
                 <section className="container detail-recommendations" style={{ marginTop: "2rem" }}>
                     <MovieSection eyebrow="SIMILAR TO THIS" title="Tontonan Serupa" movies={similarMovies} isLoading={isLoading} />
                 </section>

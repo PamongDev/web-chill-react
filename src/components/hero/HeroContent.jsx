@@ -8,7 +8,7 @@ export default function HeroContent({movie}){
     if(!movie) return null;
 
     const handleWatchNow = () =>{
-        const isSeries = movie.seasons !== undefined;
+        const isSeries = movie.contentType === "series";
 
         if(isSeries){
             navigate(`/series/detail/${movie.id}`);

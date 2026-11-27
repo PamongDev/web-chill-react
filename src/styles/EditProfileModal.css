@@ -1,0 +1,151 @@
+
+.edit-profile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
+}
+
+.edit-profile-modal {
+    width: 100%;
+    max-width: 460px;
+    padding: 28px;
+    background: #181818;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    color: #fff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.edit-profile-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.edit-profile-label {
+    color: #e50914;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.edit-profile-header h2 {
+    margin: 8px 0 0;
+    font-size: 24px;
+}
+
+.edit-profile-close {
+    border: none;
+    background: none;
+    color: #aaa;
+    font-size: 30px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.edit-profile-close:hover {
+    color: white;
+}
+
+.edit-profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.edit-profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-profile-field label {
+    color: #ccc;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.edit-profile-field input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #242424;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.edit-profile-field input:focus {
+    border-color: #e50914;
+}
+
+.edit-profile-field input[readonly] {
+    color: #888;
+    cursor: not-allowed;
+    background: #1f1f1f;
+}
+
+.edit-profile-field small {
+    color: #777;
+    font-size: 11px;
+}
+
+.edit-profile-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.edit-profile-footer button {
+    padding: 11px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-profile-cancel {
+    background: transparent;
+    border: 1px solid #444;
+    color: #ddd;
+}
+
+.edit-profile-cancel:hover {
+    background: #292929;
+}
+
+.edit-profile-save {
+    background: #e50914;
+    border: 1px solid #e50914;
+    color: #fff;
+}
+
+.edit-profile-save:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.edit-profile-error {
+    margin: 0;
+    color: #ff5b63;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .edit-profile-modal {
+        padding: 22px;
+    }
+
+    .edit-profile-footer button {
+        flex: 1;
+    }
+}

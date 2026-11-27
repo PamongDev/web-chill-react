@@ -1,15 +1,91 @@
+import { useState, useEffect } from "react";
 import { useAuth } from "../../hooks/useAuth";
-import { useUserData } from "../../hooks/useUserData";
-
 import Header from "../../components/header/Header";
 import FooterHome from "../../components/layout/Footer";
-// Asumsi kamu punya komponen Card untuk Continue Watching
-import LandscapeCard from "../../components/common/LandscapeCard"; 
+import LandscapeCard from "../../components/common/LandscapeCard";
+import { getWatchHistory, deleteWatchHistory } from "../../api/watchHistoryService";
+import "../../styles/landscapeCard.css";
 
-import "../../styles/landscapeCard.css"; // Sesuaikan dengan path CSS-mu
+function normalizeWatchHistory(item) {
+    const content =
+        item.tbMovie?.tbContent ??
+        item.tbEpisode?.tbSeason?.tbSery?.tbContent;
+
+    if (!content) return null;
+
+    const episode = item.tbEpisode;
+    const isSeries = content.content_type === "series";
+
+    const durationMinutes =
+        item.tbMovie?.duration_minutes ??
+        episode?.duration_minutes ??
+        0;
+
+    const progressPercent = durationMinutes > 0
+        ? Math.min(
+            100,
+            (item.progress_seconds / (durationMinutes * 60)) * 100
+        )
+        : 0;
+
+    return {
+        id: content.content_id,
+        historyId: item.history_id,
+        episodeId: item.episode_id ?? null,
+        episodeNumber: episode?.episode_number ?? null,
+        title: content.title,
+        poster: content.poster_url,
+        bg: content.backdrop_url,
+        type: content.content_type,
+        progress: progressPercent,
+        duration: new Date(item.last_watched_at).toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+        }),
+    };
+}
 export default function HistoryPage() {
     const { user, handleLogout } = useAuth();
-    const { watchHistory, removeFromHistory } = useUserData();
+
+    const [watchHistory, setWatchHistory] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+
+    const fetchWatchHistory = async () => {
+        try {
+            const result = await getWatchHistory();
+
+            const normalizedData = result.data
+                .map(normalizeWatchHistory)
+                .filter(Boolean);
+
+            setWatchHistory(normalizedData);
+        } catch (error) {
+            console.error(
+                "Gagal mengambil history:",
+                error.response?.data || error.message
+            );
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchWatchHistory();
+    }, []);
+
+    const handleRemoveHistory = async (historyId) => {
+        try {
+            await deleteWatchHistory(historyId);
+
+            setWatchHistory(prev =>
+                prev.filter(item => item.historyId !== historyId)
+            );
+        } catch (error) {
+            console.error("Gagal menghapus history:", error);
+        }
+    };
+
 
     return (
         <div className="page-wrapper">
@@ -36,11 +112,11 @@ export default function HistoryPage() {
                         gap: "20px" 
                     }}>
                         {watchHistory.map((movie) => (
-                            <div key={movie.id} className="history-card-wrapper" style={{ position: "relative" }}>
+                            <div key={movie.historyId} className="history-card-wrapper" style={{ position: "relative" }}>
                                 {/* Tombol Hapus Riwayat (Silang) di pojok kanan atas */}
                                 <button 
                                     className="remove-history-btn"
-                                    onClick={() => removeFromHistory(movie.id)}
+                                    onClick={() => handleRemoveHistory(movie.historyId)}
                                     title="Hapus dari riwayat"
                                 >
                                     <svg viewBox="0 0 24 24" width="16" fill="currentColor">

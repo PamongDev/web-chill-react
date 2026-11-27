@@ -1,85 +1,73 @@
+
 import MovieSection from "./MovieSection";
 import GenreSection from "../genre/GenreSection";
 import FeaturedSection from "../featured/FeaturedSection";
 import ContinueWatching from "./ContinueWatching";
-import { usePageContentData } from "../../hooks/usePageContentData";
+import { useContinueWatching } from "../../hooks/useContinueWatching";
 
-export default function PageContent({ movies, series, isLoading }) {
-    const { 
-        watchHistory, // Ambil state history
-        continueWatching, 
-        topMovies, 
-        trending, 
-        newReleases, 
-        genres 
-    } = usePageContentData(movies, series);
-
+export default function PageContent({ homeData, isLoading }) {
+    const {
+            movies: continueWatchingMovies,
+            isLoading: isContinueWatchingLoading
+        } = useContinueWatching();
     return (
-        <>
+        <>  
+            {/* 1. Top Rated Movies */}
             <div className="page-content">
-
-                {watchHistory && watchHistory.length > 0 && (
-                    <ContinueWatching 
-                        eyebrow="KEEP WATCHING" 
-                        title="Continue Watching" 
-                        // LinkTo bisa kamu arahkan ke "/history" jika nanti ada halamannya
-                        linkTo="/h/" 
-                        movies={watchHistory} 
-                        isLoading={isLoading} 
-                    />
-                )}
-                
-                <MovieSection 
-                    eyebrow="TRENDING NOW" 
-                    title="Chill Watching" 
-                    linkTo="/movies" 
-                    movies={continueWatching} 
-                    isLoading={isLoading} 
+                <ContinueWatching
+                    eyebrow="Lanjutkan"
+                    title="Continue Watching"
+                    linkTo="/history"
+                    movies={continueWatchingMovies}
+                    isLoading={isContinueWatchingLoading}
+                />
+                <MovieSection
+                    eyebrow="TOP RATED"
+                    title="Top Rated Movies"
+                    linkTo="/movies"
+                    movies={homeData.top_rated_movies}
+                    isLoading={isLoading}
                 />
             </div>
 
-            <FeaturedSection movies={movies} mt={0} />
+            {/* 2. New Releases */}
+            <FeaturedSection
+                movies={homeData.new_releases}
+                titleEyebrow="New Releases"
+            />
 
+            {/* 3. Popular Series */}
             <div className="page-content">
-                <MovieSection 
-                    eyebrow="POPULAR RIGHT NOW" 
-                    title="Popular Movies & Series" 
-                    linkTo="/movies" 
-                    movies={topMovies} 
-                    isLoading={isLoading} 
-                />
-                <MovieSection 
-                    eyebrow="WHAT PEOPLE ARE WATCHING" 
-                    title="Trending Now" 
-                    linkTo="/movies" 
-                    movies={trending} 
-                    isLoading={isLoading} 
+                <MovieSection
+                    eyebrow="POPULAR SERIES"
+                    title="Popular Series"
+                    linkTo="/series"
+                    movies={homeData.popular_series}
+                    isLoading={isLoading}
                 />
             </div>
 
-            <GenreSection movies={movies} genres={genres} />
+            {/* 4. Genre Highlights */}
+            <GenreSection
+                genres={homeData.genre_highlights}
+            />
 
-            <div className="page-content"> 
-                <MovieSection 
-                    eyebrow="JUST ADDED" 
-                    title="New Releases" 
-                    linkTo="/movies" 
-                    movies={newReleases} 
-                    isLoading={isLoading} 
+            {/* 5. Ongoing Series */}
+            <div className="page-content">
+                <MovieSection
+                    eyebrow="ONGOING SERIES"
+                    title="Ongoing Series"
+                    linkTo="/series"
+                    movies={homeData.ongoing_series}
+                    isLoading={isLoading}
                 />
             </div>
 
-            <FeaturedSection movies={series} />
-
-            <div className="page-content">    
-                <MovieSection 
-                    eyebrow="BINGE WORTHY" 
-                    title="Top Series" 
-                    linkTo="/series" 
-                    movies={series} 
-                    isLoading={isLoading} 
-                />
-            </div>
+            {/* 6. New Series */}
+            <FeaturedSection
+                movies={homeData.new_series}
+                titleEyebrow="New Series"
+            />
         </>
     );
 }

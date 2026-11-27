@@ -14,7 +14,7 @@
                 "Comedy"
             ],
             "youtubeVideoId": "73_1biulkYk",
-            "poster": "assets/images/poster-movies/2_poster_deadpoolnwolverine.jpg",
+            "poster": "https://m.media-amazon.com/images/M/MV5BZTk5ODY0MmQtMzA3Ni00NGY1LThiYzItZThiNjFiNDM4MTM3XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
             "bg": "assets/images/bg-movies/m2.jpeg"
         },
         {
@@ -31,7 +31,7 @@
                 "Adventure"
             ],
             "youtubeVideoId": "_inKs4eeHiI",
-            "poster": "assets/images/poster-movies/6_poster KF4.png",
+            "poster": "https://m.media-amazon.com/images/M/MV5BMzJlNGYxYzQtOTg4MC00OTMyLTkwYzMtZDRlNTgwY2YwOWYxXkEyXkFqcGc@._V1_QL75_UX380_CR0,20,380,562_.jpg",
             "bg": "assets/images/bg-movies/m6.jpg"
         },
         {
@@ -49,7 +49,7 @@
                 "Drama"
             ],
             "youtubeVideoId": "fXmAurh012s",
-            "poster": "assets/images/poster-series/2_arcane.webp",
+            "poster": "https://m.media-amazon.com/images/M/MV5BYjA2NzhlMDItNWRmZC00MzRjLWE3ZjAtZjBlZDAwOWY2ODdjXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
             "bg": "assets/images/bg-series/s2.jpg"
         },
         {
@@ -67,7 +67,7 @@
                 "Drama"
             ],
             "youtubeVideoId": "0JlMjgqduVw",
-            "poster": "assets/images/poster-series/5_house of the dragon.jpg",
+            "poster": "https://m.media-amazon.com/images/M/MV5BOWU2ZDA0M2EtNWEyYy00MWUwLWI4NjAtYzkxMDFjYzZkNGFiXkEyXkFqcGc@._V1_QL75_UY562_CR35,0,380,562_.jpg",
             "bg": "assets/images/bg-series/s5.jpg"
         },
         {
@@ -84,7 +84,7 @@
                 "History"
             ],
             "youtubeVideoId": "bK6ldnjE3Y0",
-            "poster": "assets/images/poster-movies/9_poster_OH.png",
+            "poster": "https://m.media-amazon.com/images/M/MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
             "bg": "assets/images/bg-movies/m9.jpg"
         },
         {
@@ -102,7 +102,7 @@
                 "Fantasy"
             ],
             "youtubeVideoId": "03u4xyj0TH4",
-            "poster": "assets/images/poster-series/6_wednesday.webp",
+            "poster": "https://m.media-amazon.com/images/M/MV5BY2E1NDI5OWEtODJmYi00Nzg2LWI4MjUtODFiMTU2YWViOTU3XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
             "bg": "assets/images/bg-series/s6.webp"
         }
     ],
@@ -121,7 +121,7 @@
                 "Adventure"
             ],
             "youtubeVideoId": "Way9Dexny3w",
-            "poster": "assets/images/poster-movies/1_poster dune2.jpg",
+            "poster": "https://m.media-amazon.com/images/M/MV5BNTc0YmQxMjEtODI5MC00NjFiLTlkMWUtOGQ5NjFmYWUyZGJhXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
             "bg": "assets/images/bg-movies/m1.jpg",
             "progress": 45,
             "lastTime": 4470
@@ -140,7 +140,7 @@
                 "Sci-Fi"
             ],
             "youtubeVideoId": "YPY7J-flzE8",
-            "poster": "assets/images/poster-movies/4_poster_aqpdo.webp",
+            "poster": "https://m.media-amazon.com/images/M/MV5BMDdjZTljZWMtMDIwNi00MTA5LTkxZmItNmY0NDA3ZDM0N2M2XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
             "bg": "assets/images/bg-movies/m4.jpg",
             "progress": 72,
             "lastTime": 4320
@@ -160,7 +160,7 @@
                 "Drama"
             ],
             "youtubeVideoId": "_zHPsmXCjB0",
-            "poster": "assets/images/poster-series/1_the last of us.webp",
+            "poster": "https://m.media-amazon.com/images/M/MV5BYWI3ODJlMzktY2U5NC00ZjdlLWE1MGItNWQxZDk3NWNjN2RhXkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
             "bg": "assets/images/bg-series/s1.jpg",
             "lastEpisode": "S1:E2",
             "progress": 35,
@@ -180,7 +180,7 @@
                 "Drama"
             ],
             "youtubeVideoId": "4rgYUipGJNo",
-            "poster": "assets/images/poster-movies/5_poster gladiator2.jpeg",
+            "poster": "https://m.media-amazon.com/images/M/MV5BMWYzZTM5ZGQtOGE5My00NmM2LWFlMDEtMGNjYjdmOWM1MzA1XkEyXkFqcGc@._V1_QL75_UX380_CR0,0,380,562_.jpg",
             "bg": "assets/images/bg-movies/m5.jpg",
             "progress": 28,
             "lastTime": 416
@@ -199,7 +199,7 @@
                 "Drama"
             ],
             "youtubeVideoId": "gBmkI4jlaIo",
-            "poster": "assets/images/poster-series/3_the bear.webp",
+            "poster": "https://m.media-amazon.com/images/M/MV5BMjk2NWI5OTctODcwYy00NGRmLWFmN2YtOTZiNzFiYjVlODBkXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
             "bg": "assets/images/bg-series/s3.jpg",
             "lastEpisode": "S1:E3",
             "progress": 60,
@@ -220,7 +220,7 @@
                 "Thriller"
             ],
             "youtubeVideoId": "1JLUn2DFW4w",
-            "poster": "assets/images/poster-series/7_breakingbad.webp",
+            "poster": "https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg",
             "bg": "assets/images/bg-series/s7.jpg",
             "lastEpisode": "S1:E1",
             "progress": 18,

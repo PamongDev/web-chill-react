@@ -6,17 +6,37 @@ import ProfileMembership from "../../components/profile/ProfileMembership";
 import ProfileActions from "../../components/profile/ProfileActions";
 import { useProfilePage } from "../../hooks/useProfilePage";
 import "../../styles/ProfilePage.css";
+import { useState } from "react";
+import EditProfileModal from "../../components/profile/EditProfileModal";
 
 export default function Profile() {
-    const { user, handleLogout, userProfile } = useProfilePage();
+    const {
+        user,
+        handleLogout,
+        userProfile,
+        isLoading,
+        error,
+        handleProfileUpdated,
+    } = useProfilePage();
+    const [isEditOpen, setIsEditOpen] = useState(false);
 
-    if (!user || !userProfile) return null;
+    if (isLoading || !user) {
+        return <div className="profile-loading">Loading profile...</div>;
+    }
+
+    if (error) {
+        return <div className="profile-error">{error}</div>;
+    }
+
+    if (!userProfile) return null;
+
 
     return (
         <div className="page-wrapper profile-page">
             <Header
-                username={user.username}
-                email={user.email}
+                username={userProfile.username}
+                email={userProfile.email}
+                avatar={userProfile.avatar}
                 handleLogout={handleLogout}
             />
 
@@ -24,7 +44,13 @@ export default function Profile() {
                 <div className="container profile-container">
                     <ProfileHeading />
 
-                    <section className="profile-card">
+                        <section className="profile-card">
+                            <button
+                                className="profile-edit-trigger"
+                                onClick={() => setIsEditOpen(true)}
+                            >
+                                Edit Profile
+                            </button>
                         <ProfileUserHeader userProfile={userProfile} />
                         <ProfileMembership userProfile={userProfile} />
                         <ProfileActions handleLogout={handleLogout} />
@@ -38,6 +64,13 @@ export default function Profile() {
             </main>
 
             <FooterHome />
+        {isEditOpen && (
+            <EditProfileModal
+                userProfile={userProfile}
+                onClose={() => setIsEditOpen(false)}
+                onSaved={handleProfileUpdated}
+            />
+        )}
         </div>
     );
 }

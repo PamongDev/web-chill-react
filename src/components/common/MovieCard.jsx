@@ -6,7 +6,7 @@ export default function MovieCard({ movie, disable=false, badge=true }) {
 
     const handleWatchNow = () =>{
         if(!disable){
-            const isSeries = movie.seasons !== undefined || movie.type === "series";
+            const isSeries = movie.type === "series";
             if(isSeries){
                 navigate(`/series/detail/${movie.id}`);
             }else {

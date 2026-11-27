@@ -22,11 +22,14 @@ export default function DetailSeries() {
         similarSeries,
         isLoading,
         isAdded,
-        activeSeason,
         setActiveSeason,
         toastMessage,
         toggleWatchlist,
         handleShare,
+        activeSeason,
+        handleSeasonChange,
+        activeEpisode,
+        setActiveEpisode,
     } = useSeriesDetail();
 
     if (!user) return null;
@@ -46,13 +49,20 @@ export default function DetailSeries() {
                     onShare={handleShare} 
                     toastMessage={toastMessage} 
                 />
-                <DetailVideoPlayer videoKey={seriesItem.key} title={seriesItem.title} />
-                <DetailEpisodes 
-                    seasons={seriesItem.seasons} 
-                    activeSeason={activeSeason} 
-                    setActiveSeason={setActiveSeason} 
-                    fallbackImage={seriesItem.bg || seriesItem.thumbnail} 
-                    synopsis={seriesItem.synopsis} 
+                <DetailVideoPlayer
+                    videoKey={activeEpisode?.video_url}
+                    title={activeEpisode?.title || seriesItem.title}
+                    episodeId={activeEpisode?.episode_id}
+                />
+
+                <DetailEpisodes
+                    seasons={seriesItem.seasons}
+                    activeSeason={activeSeason}
+                    setActiveSeason={handleSeasonChange}
+                    activeEpisode={activeEpisode}
+                    onEpisodeSelect={setActiveEpisode}
+                    fallbackImage={seriesItem.bg || seriesItem.thumbnail}
+                    synopsis={seriesItem.synopsis}
                 />
                 <DetailCast director={seriesItem.director} cast={seriesItem.cast} />
                 <section className="container detail-recommendations" style={{ marginTop: "2rem" }}>

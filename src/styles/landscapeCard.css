@@ -200,3 +200,16 @@
     border-color: #E50914;
     transform: scale(1.1); 
 }
+.continue-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.continue-episode {
+    font-size: 0.75rem;
+    color: #fff;
+    opacity: 0.8;
+    white-space: nowrap;
+}

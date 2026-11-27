@@ -33,41 +33,41 @@ export default function Movies() {
                 <HeroSection topFiveMovies={heroMovie} />
 
                 {/* 2. Section Koleksi Per Genre & Featured */}
+                
                 {genreCollections.map((collection, index) => {
                     if (collection.movies.length < 3) return null;
 
-                    const isFeatured = (index + 1) % 3 === 0;
-
-                    if (isFeatured) {
+                    if (collection.type === "featured") {
                         return (
-                            <FeaturedSection 
-                                key={`featured-${index}`} 
-                                movies={collection.movies} 
-                                titleEyebrow={`${collection.genreName} Highlights`} 
+                            <FeaturedSection
+                                key={`featured-${collection.genreName}`}
+                                movies={collection.movies}
+                                titleEyebrow={`${collection.genreName} Highlights`}
                             />
                         );
                     }
 
                     return (
-                        <div 
-                            className="page-content" 
-                            key={`section-${index}`} 
-                            style={{ 
-                                marginTop: index === 0 ? "-2rem" : "0", 
-                                position: "relative", 
-                                zIndex: 10 
+                        <div
+                            className="page-content"
+                            key={`section-${collection.genreName}`}
+                            style={{
+                                marginTop: index === 0 ? "-2rem" : "0",
+                                position: "relative",
+                                zIndex: 10
                             }}
                         >
-                            <MovieSection 
-                                eyebrow="" 
-                                title={`${collection.genreName} Movies`} 
+                            <MovieSection
+                                eyebrow=""
+                                title={`${collection.genreName} Movies`}
                                 linkTo={`/movies/genre/${collection.genreName.toLowerCase()}`}
-                                movies={collection.movies} 
-                                isLoading={isLoading} 
+                                movies={collection.movies}
+                                isLoading={isLoading}
                             />
                         </div>
                     );
                 })}
+
 
                 {/* 3. Koleksi Semua Film (Grid + Load More) */}
                 <div className="catalog-section" style={{ marginTop: "4rem" }}>

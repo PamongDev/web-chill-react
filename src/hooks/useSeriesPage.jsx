@@ -1,52 +1,68 @@
-import { useState, useMemo } from "react";
-import { useMovies } from "./useMovies";
+
+import { useState, useMemo, useEffect } from "react";
 import { useAuth } from "./useAuth";
+import { normalizeApiContent } from "../utils/MovieHelper";
+import { seriesPageSections } from "../data/seriesPageConfig";
+import api from "../api/axiosInstance";
 
 export function useSeriesPage() {
-    const { series = [], isLoading } = useMovies();
     const { user, handleLogout } = useAuth();
+
+    const [series, setSeries] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [visibleCount, setVisibleCount] = useState(12);
 
+    useEffect(() => {
+        const loadSeries = async () => {
+            try {
+                const response = await api.get("/series");
+
+                setSeries(
+                    (response.data.data || []).map(normalizeApiContent)
+                );
+            } catch (error) {
+                console.error("Error fetching series:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        loadSeries();
+    }, []);
+
+    
     const { onlySeries, heroSeries, genreCollections } = useMemo(() => {
-        if (!series.length) return { onlySeries: [], heroSeries: [], genreCollections: [] };
+        if (!series.length) {
+            return {
+                onlySeries: [],
+                heroSeries: [],
+                genreCollections: [],
+            };
+        }
 
-        // Filter hanya item yang memiliki season (series)
-        const filteredSeries = series.filter((m) => m.seasons && m.seasons.length > 0);
-        const hero = filteredSeries.slice(0, 5);
+        const hero = series.slice(0, 5);
 
-        // Ambil daftar genre unik dari seluruh series
-        const allGenres = [...new Set(filteredSeries.flatMap((m) => m.genres || []))];
-
-        // Kelompokkan series berdasarkan genre dengan penambalan data jika kurang dari 8
-        const collections = allGenres.map((genre) => {
-            let genreSeries = filteredSeries.filter((m) => m.genres?.includes(genre));
-            const targetLength = 8;
-
-            if (genreSeries.length < targetLength) {
-                const deficit = targetLength - genreSeries.length;
-                const availableFillers = filteredSeries.filter(
-                    (m) => !genreSeries.some((gm) => gm.id === m.id)
+        const collections = seriesPageSections
+            .map((section) => {
+                const genreSeries = series.filter((item) =>
+                    item.genres?.includes(section.genre)
                 );
 
-                const randomFillers = [...availableFillers]
-                    .sort(() => 0.5 - Math.random())
-                    .slice(0, deficit);
-
-                genreSeries = [...genreSeries, ...randomFillers];
-            }
-
-            return {
-                genreName: genre,
-                series: genreSeries,
-            };
-        });
+                return {
+                    genreName: section.genre,
+                    type: section.type,
+                    series: genreSeries,
+                };
+            })
+            .filter((collection) => collection.series.length > 0);
 
         return {
-            onlySeries: filteredSeries,
+            onlySeries: series,
             heroSeries: hero,
             genreCollections: collections,
         };
     }, [series]);
+
 
     const displayedMovies = useMemo(
         () => onlySeries.slice(0, visibleCount),

@@ -10,7 +10,12 @@ import SearchButton from "./SearchButton"
 import MobileBottomNav from "../layout/MobileBottomNav";
 
 
-export default function Header({ username, email, handleLogout }) {
+export default function Header({
+    username,
+    email,
+    avatar,
+    handleLogout
+}) {
     const { isOpen, handleToggle, menuRef } = useDropdown();
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     
@@ -34,10 +39,13 @@ export default function Header({ username, email, handleLogout }) {
                         <SearchButton onclick={() => setIsSearchOpen(true)} />
 
                         <div className={`profile-menu ${isOpen ? "is-open" : ""}`} ref={menuRef}>
-                            <ProfileDropdown username={username} email={email} 
-                            handleLogout={handleLogout}
-                            isOpen={isOpen}
-                            handletoogle={handleToggle}
+                            <ProfileDropdown
+                                username={username}
+                                email={email}
+                                avatar={avatar}
+                                handleLogout={handleLogout}
+                                isOpen={isOpen}
+                                handletoogle={handleToggle}
                             />
                         </div>
 

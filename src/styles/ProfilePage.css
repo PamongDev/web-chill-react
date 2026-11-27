@@ -31,10 +31,18 @@
     pointer-events: none;
 }
 
+.profile-user-phone {
+    margin: 6px 0;
+    color: #aaa;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
 .profile-container {
     position: relative;
     max-width: 900px;
     margin: 0 auto;
+    margin-top: -5rem;
 }
 
 /* ========================================
@@ -115,6 +123,26 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+.profile-edit-trigger {
+    position: absolute;
+    top: 28px;
+    right: clamp(22px, 4vw, 38px);
+    z-index: 2;
+
+    padding: 9px 16px;
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.profile-edit-trigger:hover {
+    border-color: #e50914;
+    color: #e50914;
 }
 
 /* Thin brand accent */
@@ -458,6 +486,12 @@
     .profile-card-footer {
         flex-direction: column;
         gap: 7px;
+    }
+    .profile-edit-trigger {
+        top: 20px;
+        right: 20px;
+        padding: 7px 11px;
+        font-size: 11px;
     }
 }
 

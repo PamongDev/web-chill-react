@@ -1,40 +1,53 @@
-import { useState, useEffect } from "react";
-import { shuffleArray, normalizeSeries, normalizeMovie } from '../utils/MovieHelper';
 
-export function useMovies(){
-    const [movies, setMovies] = useState([]);
-    const [series, setSeries] = useState([]);
+import { useState, useEffect } from "react";
+import { normalizeApiContent } from "../utils/MovieHelper";
+import api from "../api/axiosInstance";
+
+const normalizeGenreHighlight = (item) => ({
+    name: item.genre_name,
+    movie: normalizeApiContent(item.featured_movie),
+});
+
+export function useMovies() {
+    const [homeData, setHomeData] = useState({
+        hero: [],
+        top_rated_movies: [],
+        popular_series: [],
+        ongoing_series: [],
+        new_releases: [],
+        new_series: [],
+        genre_highlights: [],
+    });
+
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
-        const loadMovies = async () => {
+        const loadHomeData = async () => {
             try {
-                // Pastikan file dummy-movie.json ada di folder public/data/
-                const response = await fetch("/data/dummy-movie.json");
-                if (!response.ok) throw new Error("Gagal mengambil data");
-                
-                const json = await response.json();
+                const response = await api.get("/home");
+                const data = response.data.data;
 
-                const rawMovies = Array.isArray(json) ? json : json.movies;
-                const rawSeries = Array.isArray(json) ? json : json.series;
-                
-               const normalizedMovies = rawMovies.map(normalizeMovie);
-               const normalizedSeries = rawSeries.map(normalizeSeries);
-
-               const shuffleMovies = shuffleArray(normalizedMovies);
-               const shuffleSeries = shuffleArray(normalizedSeries);
-
-               setMovies(shuffleMovies);
-               setSeries(shuffleSeries);
+                setHomeData({
+                    hero: (data.hero || []).map(normalizeApiContent),
+                    top_rated_movies: (data.top_rated_movies || []).map(normalizeApiContent),
+                    popular_series: (data.popular_series || []).map(normalizeApiContent),
+                    ongoing_series: (data.ongoing_series || []).map(normalizeApiContent),
+                    new_releases: (data.new_releases || []).map(normalizeApiContent),
+                    new_series: (data.new_series || []).map(normalizeApiContent),
+                    genre_highlights: (data.genre_highlights || [])
+                        .filter(item => item.featured_movie)
+                        .map(normalizeGenreHighlight),
+                });
 
             } catch (error) {
-                console.error("Error:", error);
+                console.error("Error fetching Home:", error);
             } finally {
                 setIsLoading(false);
             }
         };
 
-        loadMovies();
+        loadHomeData();
     }, []);
-    return {movies, series, isLoading};
+
+    return { homeData, isLoading };
 }

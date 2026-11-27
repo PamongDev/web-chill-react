@@ -1,9 +1,14 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../api/axiosInstance";
 
 export function useLogin() {
     const navigate = useNavigate();
-    const [dataLogin, setDataLogin] = useState({ username: "", password: "" });
+    const [dataLogin, setDataLogin] = useState({
+        username: "",
+        password: ""
+    });
     const [message, setMessage] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
@@ -24,37 +29,35 @@ export function useLogin() {
         setIsLoading(true);
 
         try {
-            // Karena menggunakan data statis di folder public
-            const response = await fetch('/data/users.json');
-            if (!response.ok) throw new Error("Gagal mengambil data pengguna");
-            
-            const database = await response.json();
-            const foundUser = database.find(user => user.username === dataLogin.username);
+            const response = await api.post("/auth/login", {
+                identifier: dataLogin.username,
+                password: dataLogin.password
+            });
 
-            if (!foundUser) {
-                setMessage("Username belum terdaftar");
-                setIsLoading(false);
-                return;
-            }
+            const userData = response.data.data;
 
-            if (foundUser.password !== dataLogin.password) {
-                setMessage("Username & Password salah");
-                setIsLoading(false);
-                return;
-            }
+            localStorage.setItem("accessToken", userData.token);
 
-            // Login Berhasils
             const userSession = {
-                username: foundUser.username,
-                email: foundUser.email
+                user_id: userData.user_id,
+                username: userData.username,
+                email: userData.email,
+                role: userData.role,
+                subscription_type: userData.subscription_type
             };
-            
-            localStorage.setItem("userLoggedIn", JSON.stringify(userSession));
-            navigate("/");
 
+            localStorage.setItem(
+                "userLoggedIn",
+                JSON.stringify(userSession)
+            );
+
+            navigate("/");
         } catch (error) {
-            console.error("Gagal Terhubung ke Database Lokal", error);
-            setMessage("Terjadi Kesalahan saat mengakses data");
+            console.error("Login gagal:", error);
+            setMessage(
+                error.response?.data?.message ||
+                "Terjadi kesalahan saat login"
+            );
         } finally {
             setIsLoading(false);
         }

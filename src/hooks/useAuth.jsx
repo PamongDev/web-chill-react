@@ -18,6 +18,19 @@ export function useAuth(){
         localStorage.removeItem("userLoggedIn");
         navigate("/sign-in");
     }
+    const updateUser = (updatedData) => {
+        const updatedUser = {
+            ...user,
+            ...updatedData,
+        };
+
+        setUser(updatedUser);
+
+        localStorage.setItem(
+            "userLoggedIn",
+            JSON.stringify(updatedUser)
+        );
+    };
 
     return { user, handleLogout };
 }

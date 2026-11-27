@@ -9,9 +9,8 @@ import '../../styles/home.css';
 
 function Home(){
     // login logic
-    const { movies, series, isLoading } = useMovies();
-
-    const topFiveMovies = movies ? movies.slice(0,5) : [];
+    const { homeData, isLoading } = useMovies();
+    const topFiveMovies = homeData.hero.slice(0, 5);
     
     const { user, handleLogout } = useAuth();
     if (!user) return null;   
@@ -21,7 +20,7 @@ function Home(){
         <Header username={user.username} email={user.email} handleLogout={handleLogout}></Header>
             <main>
             <HeroSection topFiveMovies={topFiveMovies} />
-            <PageContent movies={movies} series={series} isLoading={isLoading}/>
+            <PageContent homeData={homeData} isLoading={isLoading}/>
             </main>
         <FooterHome/>
     </>)

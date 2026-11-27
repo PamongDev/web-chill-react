@@ -45,3 +45,38 @@ export function normalizeMovie(movie, index) {
         rate : movie.rate ?? ""
     };
 }
+export function normalizeApiContent(item) {
+    return {
+        id: item.content_id,
+        title: item.title ?? "",
+        poster: item.poster_url ?? "",
+        bg: item.backdrop_url ?? "",
+        key: item.trailer_key ?? "",
+        video_url: item.video_url ?? "",
+        synopsis: item.overview ?? "",
+        year: item.year ?? "—",
+        rating: item.age_rating ?? "—",
+        rate: item.rating ?? "",
+
+        type: item.content_type ?? "",
+        contentType: item.content_type ?? "",
+
+        duration: item.content_type === "series"
+            ? `${item.total_seasons ?? 1} Season`
+            : item.duration_minutes
+                ? `${item.duration_minutes} Menit`
+                : "—",
+
+        genres: Array.isArray(item.genre)
+            ? item.genre
+            : typeof item.genre === "string"
+                ? item.genre.split(",").map(genre => genre.trim())
+                : [],
+
+        status: item.status ?? "",
+        total_seasons: item.total_seasons ?? 0,
+        seasons: item.seasons ?? [],
+        director: item.director ?? [],
+        cast: item.cast ?? [],
+    };
+}

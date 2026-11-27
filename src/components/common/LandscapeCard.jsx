@@ -4,11 +4,20 @@ import "../../styles/landscapeCard.css";
 export default function LandscapeCard({ movie, progressPercent, timeLabel }) {
     const navigate = useNavigate();
 
-    const isSeries = movie.seasons !== undefined || movie.type === "series";
+    const isSeries = movie.type === "series";
     const typeLabel = isSeries ? "Series" : "Movie";
 
     const handlePlayClick = () => {
-        navigate(isSeries ? `/series/detail/${movie.id}` : `/movies/detail/${movie.id}`);
+        if (isSeries) {
+            const episodeQuery = movie.episodeId
+                ? `?episodeId=${movie.episodeId}`
+                : "";
+
+            navigate(`/series/detail/${movie.id}${episodeQuery}`);
+            return;
+        }
+
+        navigate(`/movies/detail/${movie.id}`);
     };
 
     return (
@@ -23,7 +32,15 @@ export default function LandscapeCard({ movie, progressPercent, timeLabel }) {
 
                 {/* 3. Info Teks Menyatu di Dalam Gambar (Pojok Kiri Bawah) */}
                 <div className="continue-info-inside">
-                    <h4 className="continue-title">{movie.title}</h4>
+                    <div className="continue-title-wrapper">
+                        <h4 className="continue-title">{movie.title}</h4>
+
+                        {isSeries && movie.episodeNumber && (
+                            <span className="continue-episode">
+                                Eps. {movie.episodeNumber}
+                            </span>
+                        )}
+                    </div>
                     <div className="continue-meta">
                         <span className="continue-type">{typeLabel}</span>
                         <span className="continue-dot">•</span>

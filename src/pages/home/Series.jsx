@@ -1,3 +1,4 @@
+
 import Header from "../../components/header/Header";
 import FooterHome from "../../components/layout/Footer";
 import MovieCard from "../../components/common/MovieCard";
@@ -29,47 +30,45 @@ export default function Series() {
             <Header username={user.username} email={user.email} handleLogout={handleLogout} />
 
             <main className="catalog-page">
-                {/* 1. Hero Banner Khusus Series */}
+                {/* 1. Hero Banner */}
                 <HeroSection topFiveMovies={heroSeries} />
 
-                {/* 2. Section Koleksi Per Genre & Featured */}
+                {/* 2. Genre Collections */}
                 {genreCollections.map((collection, index) => {
                     if (collection.series.length < 3) return null;
 
-                    const isFeatured = (index + 1) % 3 === 0;
-
-                    if (isFeatured) {
+                    if (collection.type === "featured") {
                         return (
-                            <FeaturedSection 
-                                key={`featured-${index}`} 
-                                movies={collection.series} 
-                                titleEyebrow={`${collection.genreName} Highlights`} 
+                            <FeaturedSection
+                                key={`featured-${collection.genreName}`}
+                                movies={collection.series}
+                                titleEyebrow={`${collection.genreName} Highlights`}
                             />
                         );
                     }
 
                     return (
-                        <div 
-                            className="page-content" 
-                            key={`section-${index}`} 
-                            style={{ 
-                                marginTop: index === 0 ? "-2rem" : "0", 
-                                position: "relative", 
-                                zIndex: 10 
+                        <div
+                            className="page-content"
+                            key={`section-${collection.genreName}`}
+                            style={{
+                                marginTop: index === 0 ? "-2rem" : "0",
+                                position: "relative",
+                                zIndex: 10
                             }}
                         >
-                            <MovieSection 
-                                eyebrow="" 
-                                title={`${collection.genreName} Series`} 
+                            <MovieSection
+                                eyebrow=""
+                                title={`${collection.genreName} Series`}
                                 linkTo={`/series/genre/${collection.genreName.toLowerCase()}`}
-                                movies={collection.series} 
-                                isLoading={isLoading} 
+                                movies={collection.series}
+                                isLoading={isLoading}
                             />
                         </div>
                     );
                 })}
 
-                {/* 3. Koleksi Semua Series (Grid + Load More) */}
+                {/* 3. All Series */}
                 <div className="catalog-section" style={{ marginTop: "4rem" }}>
                     <div className="catalog-controls">
                         <h3 className="catalog-section-title">Koleksi Semua Series</h3>
