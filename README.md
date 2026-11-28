@@ -57,17 +57,17 @@ Beberapa bagian utama aplikasi:
 - **Watch History** — riwayat tontonan pengguna.
 - **Profile** — informasi dan pengaturan profil pengguna.
 
-untuk uji coba jalankan Frontend(https://web-chill-react.vercel.app/).
+untuk uji coba jalankan Frontend(`https://web-chill-react.vercel.app/`).
 login dengan : 
-username : mfahmia
-password : akuadmin123
+`username : mfahmia`
+`password : akuadmin123`
 
 ## 🌐 Live Demo
 
 | Service | URL |
 |---|---|
-| Frontend | https://web-chill-react.vercel.app/ |
-| Backend API | https://rest-api-chill-v1.onrender.com/ |
+| Frontend | `https://web-chill-react.vercel.app/` |
+| Backend API | `https://rest-api-chill-v1.onrender.com/` |
 | API Base Path | `https://rest-api-chill-v1.onrender.com/api/v1` |
 
 > Backend dan frontend merupakan dua aplikasi terpisah. Frontend mengakses backend melalui URL API yang ditentukan pada environment variable `VITE_API_URL`.
