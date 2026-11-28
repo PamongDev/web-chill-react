@@ -13,6 +13,7 @@ import DetailMovie from "../pages/home/DetailMovie";
 import DetailSeries from "../pages/home/DetailSeries";
 import GenrePage from "../pages/home/GenrePage";
 import NotFound from "../pages/error/NotFound";
+import ResetPassword from "../pages/auth/ResetPassword";
 
 // Route Guards
 import ProtectedRoute from "./ProtectedRoute";
@@ -35,6 +36,10 @@ export const router = createBrowserRouter([
             {
                 path: "/forgot-password",
                 element: <ForgotPassword />,
+            },
+            {
+                path: "/reset-password",
+                element: <ResetPassword />,
             },
         ],
     },

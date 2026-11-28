@@ -728,3 +728,30 @@
     background: var(--color-primary-alpha-10);
     color: var(--color-primary-light);
 }
+.playlist-remove-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+
+    font-size: 24px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.playlist-remove-button:hover {
+    background: #e50914;
+    border-color: #e50914;
+    transform: scale(1.1);
+}

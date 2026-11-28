@@ -88,6 +88,28 @@ export function UserDataProvider({ children }) {
         }
     };
 
+    const clearWatchlist = async () => {
+        try {
+            // Hapus item satu per satu dari backend
+            for (const item of watchlist) {
+                await removeFromWatchlist(item.id);
+            }
+
+            setWatchlist([]);
+            setError(null);
+            return true;
+        } catch (err) {
+            console.error("Gagal menghapus seluruh Watchlist:", err);
+
+            // Sinkronkan kembali state jika sebagian penghapusan gagal
+            const updatedWatchlist = await getWatchlist();
+            setWatchlist(updatedWatchlist);
+
+            setError(err.response?.data?.message || err.message);
+            return false;
+        }
+    };
+
     return (
         <UserDataContext.Provider
             value={{
@@ -97,6 +119,7 @@ export function UserDataProvider({ children }) {
                 toggleWatchlist,
                 isInWatchlist,
                 refreshWatchlist,
+                clearWatchlist
             }}
         >
             {children}

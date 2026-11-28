@@ -7,12 +7,24 @@ import { usePlaylistPage } from "../../hooks/usePlaylistPage";
 
 export default function Playlist() {
     const {
-        user,
-        handleLogout,
-        myList,
-        featuredMovies,
-        isEmpty,
+    user,
+    handleLogout,
+    myList,
+    featuredMovies,
+    isEmpty,
+    toggleWatchlist,
+    clearWatchlist,
     } = usePlaylistPage();
+
+    const handleClearAll = async () => {
+        const confirmed = window.confirm(
+            "Yakin ingin menghapus semua konten dari My Playlist?"
+        );
+
+        if (!confirmed) return;
+
+        await clearWatchlist();
+    };
 
     if (!user) return null;
 
@@ -32,6 +44,14 @@ export default function Playlist() {
                 <div className="catalog-section">
 
                     <div className="catalog-controls">
+                        {!isEmpty && (
+                            <button
+                                className="button button-secondary"
+                                onClick={handleClearAll}
+                            >
+                                Clear All
+                            </button>
+                        )}
                         <div>
                             <p className="eyebrow" style={{ color: "#aaa", letterSpacing: "2px", fontSize: "0.9rem" }}>
                                 KOLEKSI PRIBADI
@@ -50,7 +70,12 @@ export default function Playlist() {
                     ) : (
                         <div className="movie-grid">
                             {myList.map((movie) => (
-                                <MovieCard key={movie.id} movie={movie} />
+                                <MovieCard
+                                    key={movie.id}
+                                    movie={movie}
+                                    badge={false}
+                                    onRemove={() => toggleWatchlist(movie)}
+                                />
                             ))}
                         </div>
                     )}

@@ -3,8 +3,12 @@ import { useUserData } from "./useUserData"; // 1. Ganti import ke useUserData
 import { useAuth } from "./useAuth";
 
 export function usePlaylistPage() {
-    // 2. Ambil watchlist dari useUserData
-    const { watchlist = [] } = useUserData();
+    const {
+        watchlist = [],
+        toggleWatchlist,
+        clearWatchlist,
+    } = useUserData();
+
     const { user, handleLogout } = useAuth();
 
     const featuredMovies = useMemo(
@@ -15,9 +19,11 @@ export function usePlaylistPage() {
     return {
         user,
         handleLogout,
-        myList: watchlist, // 3. Alias ke `myList` agar komponen PlaylistPage UI tidak error
+        myList: watchlist,
         watchlist,
         featuredMovies,
         isEmpty: watchlist.length === 0,
+        toggleWatchlist,
+        clearWatchlist,
     };
 }

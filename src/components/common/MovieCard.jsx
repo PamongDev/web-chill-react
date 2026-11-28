@@ -1,6 +1,11 @@
 
 import { useNavigate } from "react-router-dom";
-export default function MovieCard({ movie, disable=false, badge=true }) {
+export default function MovieCard({
+    movie,
+    disable = false,
+    badge = true,
+    onRemove,
+}) {
     const firstGenre = movie.genres && movie.genres.length > 0 ? movie.genres[0] : null;
     const navigate = useNavigate();
 
@@ -19,6 +24,19 @@ export default function MovieCard({ movie, disable=false, badge=true }) {
         <article className="movie-card" onClick={handleWatchNow}>
             
             <div className="movie-poster-wrap">
+                {onRemove && (
+                    <button
+                        className="playlist-remove-button"
+                        type="button"
+                        title="Hapus dari My Playlist"
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onRemove();
+                        }}
+                    >
+                        ×
+                    </button>
+                )}
                 <img
                     className="movie-poster"
                     src={`${movie.poster}`}

@@ -1,6 +1,7 @@
 import GenreBadge from "../genre/GenreBadge";
 
 export default function FeaturedContent({ movie, titleEyebrow }) {
+     if (!movie) return null;
     return (
         <div className="featured-content" key={movie.id}>
             <p className="eyebrow">Featured in Chill</p>
