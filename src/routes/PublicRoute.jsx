@@ -1,10 +1,11 @@
+
 import { Navigate, Outlet } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 export default function PublicRoute() {
-    const userLoggedIn = localStorage.getItem("userLoggedIn");
-
-    // Lakukan pengecekan string secara eksplisit
-    const isAuthenticated = userLoggedIn === "true" || userLoggedIn === "1";
+    const isAuthenticated = useSelector(
+        (state) => state.auth.isAuthenticated
+    );
 
     if (isAuthenticated) {
         return <Navigate to="/" replace />;

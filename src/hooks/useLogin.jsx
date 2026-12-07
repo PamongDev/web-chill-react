@@ -1,20 +1,30 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+
 import api from "../api/axiosInstance";
+import { setCredentials } from "../redux/features/auth/authSlice";
 
 export function useLogin() {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
+
     const [dataLogin, setDataLogin] = useState({
         username: "",
         password: ""
     });
+
     const [message, setMessage] = useState("");
     const [isLoading, setIsLoading] = useState(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setDataLogin(prev => ({ ...prev, [name]: value }));
+
+        setDataLogin(prev => ({
+            ...prev,
+            [name]: value
+        }));
     };
 
     const handleSubmit = async (e) => {
@@ -36,8 +46,6 @@ export function useLogin() {
 
             const userData = response.data.data;
 
-            localStorage.setItem("accessToken", userData.token);
-
             const userSession = {
                 user_id: userData.user_id,
                 username: userData.username,
@@ -46,14 +54,21 @@ export function useLogin() {
                 subscription_type: userData.subscription_type
             };
 
+            // Simpan token dan session ke localStorage
+            localStorage.setItem("accessToken", userData.token);
+
             localStorage.setItem(
                 "userLoggedIn",
                 JSON.stringify(userSession)
             );
 
+            // Simpan informasi user ke Redux
+            dispatch(setCredentials(userSession));
+
             navigate("/");
         } catch (error) {
             console.error("Login gagal:", error);
+
             setMessage(
                 error.response?.data?.message ||
                 "Terjadi kesalahan saat login"

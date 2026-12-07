@@ -1,16 +1,15 @@
+
 import { Navigate, Outlet } from "react-router-dom";
-import { UserDataProvider } from "../hooks/useUserData";
+import { useSelector } from "react-redux";
 
 export default function ProtectedRoute() {
-    const userLoggedIn = localStorage.getItem("userLoggedIn");
+    const isAuthenticated = useSelector(
+        (state) => state.auth.isAuthenticated
+    );
 
-    if (!userLoggedIn) {
+    if (!isAuthenticated) {
         return <Navigate to="/sign-in" replace />;
     }
 
-    return (
-        <UserDataProvider>
-            <Outlet />
-        </UserDataProvider>
-    );
+    return <Outlet />;
 }

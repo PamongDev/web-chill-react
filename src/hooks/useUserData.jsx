@@ -1,130 +1,83 @@
 
-import { createContext, useContext, useState, useEffect } from "react";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 import {
-    getWatchlist,
-    addToWatchlist,
-    removeFromWatchlist,
-} from "../api/userDataService";
+    fetchWatchlist,
+    addWatchlistItem,
+    removeWatchlistItem,
+    clearPlaylist
+} from "../redux/features/playlist/playlistSlice";
 
-const UserDataContext = createContext();
+export function useUserData() {
+    const dispatch = useDispatch();
 
-export function UserDataProvider({ children }) {
-    const [watchlist, setWatchlist] = useState([]);
-    const [isLoaded, setIsLoaded] = useState(false);
-    const [error, setError] = useState(null);
+    const {
+        watchlist,
+        isLoading,
+        isLoaded,
+        error
+    } = useSelector((state) => state.playlist);
 
-    // Inisialisasi Watchlist dari backend
+    // Ambil Watchlist ketika hook pertama kali digunakan
     useEffect(() => {
-        const initializeData = async () => {
-            try {
-                const token = localStorage.getItem("accessToken");
+        const token = localStorage.getItem("accessToken");
 
-                if (token) {
-                    const data = await getWatchlist();
-                    setWatchlist(data);
-                } else {
-                    setWatchlist([]);
-                }
-            } catch (err) {
-                console.error("Gagal mengambil Watchlist:", err);
-                setError(err.response?.data?.message || err.message);
-                setWatchlist([]);
-            } finally {
-                setIsLoaded(true);
-            }
-        };
+        if (token && !isLoaded) {
+            dispatch(fetchWatchlist());
+        }
+    }, [dispatch, isLoaded]);
 
-        initializeData();
-    }, []);
-
-    // Memeriksa apakah konten sudah ada di My List
+    // Mengecek apakah konten sudah ada di Watchlist
     const isInWatchlist = (id) => {
         return watchlist.some(
             (item) => String(item.id) === String(id)
         );
     };
 
-    // Menambahkan atau menghapus konten dari My List
+    // Menambah atau menghapus konten
     const toggleWatchlist = async (movie) => {
-        try {
-            const exists = isInWatchlist(movie.id);
+        const exists = isInWatchlist(movie.id);
 
-            if (exists) {
-                await removeFromWatchlist(movie.id);
-
-                setWatchlist((prev) =>
-                    prev.filter(
-                        (item) => String(item.id) !== String(movie.id)
-                    )
-                );
-            } else {
-                await addToWatchlist(movie.id);
-
-                const updatedWatchlist = await getWatchlist();
-                setWatchlist(updatedWatchlist);
-            }
-
-            setError(null);
-        } catch (err) {
-            console.error("Gagal memperbarui Watchlist:", err);
-            setError(
-                err.response?.data?.message || err.message
-            );
+        if (exists) {
+            return dispatch(removeWatchlistItem(movie.id));
         }
+
+        return dispatch(addWatchlistItem(movie.id));
     };
 
-    // Memuat ulang Watchlist dari backend
-    const refreshWatchlist = async () => {
-        try {
-            const data = await getWatchlist();
-            setWatchlist(data);
-            setError(null);
-        } catch (err) {
-            console.error("Gagal refresh Watchlist:", err);
-            setError(
-                err.response?.data?.message || err.message
-            );
-        }
+    // Mengambil ulang Watchlist
+    const refreshWatchlist = () => {
+        return dispatch(fetchWatchlist());
     };
 
+    // Menghapus seluruh Watchlist
     const clearWatchlist = async () => {
         try {
-            // Hapus item satu per satu dari backend
-            for (const item of watchlist) {
-                await removeFromWatchlist(item.id);
+            for (const item of [...watchlist]) {
+                await dispatch(
+                    removeWatchlistItem(item.id)
+                ).unwrap();
             }
 
-            setWatchlist([]);
-            setError(null);
             return true;
         } catch (err) {
             console.error("Gagal menghapus seluruh Watchlist:", err);
 
-            // Sinkronkan kembali state jika sebagian penghapusan gagal
-            const updatedWatchlist = await getWatchlist();
-            setWatchlist(updatedWatchlist);
+            await dispatch(fetchWatchlist());
 
-            setError(err.response?.data?.message || err.message);
             return false;
         }
     };
 
-    return (
-        <UserDataContext.Provider
-            value={{
-                watchlist,
-                isLoaded,
-                error,
-                toggleWatchlist,
-                isInWatchlist,
-                refreshWatchlist,
-                clearWatchlist
-            }}
-        >
-            {children}
-        </UserDataContext.Provider>
-    );
+    return {
+        watchlist,
+        isLoaded,
+        isLoading,
+        error,
+        toggleWatchlist,
+        isInWatchlist,
+        refreshWatchlist,
+        clearWatchlist
+    };
 }
-
-export const useUserData = () => useContext(UserDataContext);
