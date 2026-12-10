@@ -130,7 +130,6 @@ export default function DetailVideoPlayer({
 
             lastSavedSecondsRef.current = progressSeconds;
 
-            console.log("Progress tersimpan:", progressSeconds);
         } catch (error) {
             console.error(
                 "Gagal menyimpan progress:",

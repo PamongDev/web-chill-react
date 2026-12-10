@@ -51,7 +51,7 @@ export default function DetailMovie() {
                     <MovieSection eyebrow="SIMILAR TO THIS" title="Tontonan Serupa" movies={similarMovies} isLoading={isLoading} />
                 </section>
                 <DetailCast director={movie.director} cast={movie.cast} />
-                <DetailComments />
+                <DetailComments contentId={movie.id} />
             </main>
 
             <FooterHome />

@@ -68,7 +68,7 @@ export default function DetailSeries() {
                 <section className="container detail-recommendations" style={{ marginTop: "2rem" }}>
                     <MovieSection eyebrow="SIMILAR TO THIS" title="Tontonan Serupa" movies={similarSeries} isLoading={isLoading} />
                 </section>
-                <DetailComments />
+                <DetailComments contentId={seriesItem.id} />
             </main>
 
             <FooterHome />
